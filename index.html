@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>✨ Ignite 2026 | AI-Powered Marketing Suite ✨</title>
+  <!-- Google Fonts + smooth base -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0a0c18, #010101);
+      color: #f0f3fa;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* animated gradient background orbs */
+    .bg-orb {
+      position: fixed;
+      top: -20%;
+      left: -10%;
+      width: 80%;
+      height: 80%;
+      background: radial-gradient(circle, rgba(255, 90, 120, 0.2), rgba(90, 50, 200, 0) 70%);
+      filter: blur(90px);
+      z-index: 0;
+      animation: floatOrb 14s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+
+    .bg-orb2 {
+      position: fixed;
+      bottom: -15%;
+      right: -5%;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(0, 200, 255, 0.2), rgba(20, 30, 80, 0) 70%);
+      filter: blur(100px);
+      z-index: 0;
+      animation: floatOrb2 18s infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+      100% { transform: translate(8%, 12%) scale(1.2); opacity: 0.8; }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+      100% { transform: translate(-10%, -8%) scale(1.3); opacity: 0.7; }
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* header + nav - FULLY RESPONSIVE */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 15, 30, 0.55);
+      border-radius: 60px;
+      padding: 0.8rem 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFD966, #FF6B8B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .logo span {
+      font-size: 1.9rem;
+    }
+    .logo:hover {
+      opacity: 0.85;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      color: #eef2ff;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: #FFB347;
+      transform: translateY(-2px);
+    }
+
+    .cta-btn {
+      background: linear-gradient(95deg, #FF5F6D, #FFC371);
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #0a0c1a;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 14px rgba(255,95,109,0.3);
+      white-space: nowrap;
+    }
+    .cta-btn:hover {
+      transform: scale(1.03) translateY(-2px);
+      box-shadow: 0 12px 20px rgba(255,95,109,0.5);
+    }
+
+    /* Hero section - FULLY RESPONSIVE */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin: 2rem 0 4rem 0;
+    }
+
+    .hero-left {
+      flex: 1.2;
+      min-width: 280px;
+      animation: fadeSlideUp 0.9s ease-out;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 215, 100, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,200,100,0.5);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(to right, #FFFFFF, #FFE5B4, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.2rem;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #FFE5B4, #FFA07A);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.95rem, 3vw, 1.2rem);
+      color: #cbcfec;
+      margin-bottom: 2rem;
+      max-width: 550px;
+      line-height: 1.5;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      text-align: left;
+    }
+    .stat-number {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: #FFD966;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      white-space: nowrap;
+    }
+
+    .hero-right {
+      flex: 1;
+      min-width: 280px;
+      background: rgba(18, 25, 55, 0.65);
+      backdrop-filter: blur(14px);
+      border-radius: 48px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,240,0.25);
+      animation: fadeSlideUp 0.9s 0.1s backwards;
+      text-align: center;
+      box-shadow: 0 20px 35px -15px rgba(0,0,0,0.5);
+    }
+
+    .countdown-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    .time-box {
+      background: #0b0e1c;
+      border-radius: 20px;
+      padding: 0.7rem 0.2rem;
+      min-width: 65px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .time-number {
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      font-weight: 800;
+      color: #FFB347;
+    }
+    .time-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .email-input {
+      background: rgba(10, 14, 28, 0.9);
+      border: 1px solid #ffb34760;
+      border-radius: 60px;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      color: white;
+      outline: none;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .email-input:focus {
+      border-color: #FFB347;
+      box-shadow: 0 0 0 3px rgba(255,180,70,0.4);
+    }
+    .submit-btn {
+      background: linear-gradient(95deg, #FF5F6D, #FFC371);
+      border: none;
+      border-radius: 60px;
+      padding: 1rem;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #111;
+      width: 100%;
+    }
+    .submit-btn:hover {
+      transform: scale(1.01);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Extended features sections - FULLY RESPONSIVE */
+    .features {
+      text-align: center;
+      margin: 5rem 0 3rem;
+      scroll-margin-top: 80px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff, #FFD966);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-sub {
+      color: #b9c3f0;
+      margin-bottom: 3rem;
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      padding: 0 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+    .feature-card {
+      background: rgba(20, 28, 48, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 2rem 1.2rem;
+      border-radius: 32px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,200,100,0.2);
+    }
+    .feature-card:hover {
+      transform: translateY(-12px);
+      background: rgba(40, 50, 80, 0.8);
+      border-color: #FFC371;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.4);
+    }
+    .feature-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+    .feature-card p {
+      color: #cbd5f0;
+      font-size: 0.9rem;
+    }
+
+    /* Integrations - FULLY RESPONSIVE */
+    .integrations {
+      margin: 5rem 0;
+      text-align: center;
+      scroll-margin-top: 80px;
+    }
+    .integration-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .integration-item {
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,195,113,0.3);
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    @media (max-width: 550px) {
+      .integration-item {
+        white-space: normal;
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+    .integration-item i {
+      margin-right: 8px;
+      color: #FFC371;
+    }
+
+    /* Pricing - FULLY RESPONSIVE */
+    .pricing {
+      margin: 5rem 0;
+      text-align: center;
+      scroll-margin-top: 80px;
+    }
+    .pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .plan-card {
+      background: rgba(15, 22, 45, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      padding: 1.8rem;
+      flex: 1;
+      min-width: 240px;
+      max-width: 320px;
+      border: 1px solid rgba(255,200,100,0.3);
+      transition: 0.2s;
+    }
+    .plan-card.popular {
+      border: 2px solid #FFB347;
+      background: rgba(30, 40, 70, 0.8);
+      transform: scale(1.02);
+    }
+    .plan-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 1rem 0;
+      color: #FFD966;
+    }
+    .plan-feature {
+      list-style: none;
+      margin: 1rem 0;
+    }
+    .plan-feature li {
+      margin: 0.6rem 0;
+      font-size: 0.85rem;
+    }
+
+    /* testimonial - FULLY RESPONSIVE */
+    .testimonial {
+      margin: 5rem 0;
+      background: linear-gradient(125deg, rgba(255,100,100,0.12), rgba(0,150,255,0.08));
+      border-radius: 48px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      scroll-margin-top: 80px;
+    }
+    .quote {
+      font-size: clamp(1.1rem, 4vw, 1.6rem);
+      font-weight: 500;
+      max-width: 800px;
+      margin: 1rem auto;
+      line-height: 1.4;
+    }
+    .author {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #FFD966;
+      font-size: 0.95rem;
+    }
+
+    /* stats & counter section - FULLY RESPONSIVE */
+    .stats-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      text-align: center;
+      margin: 4rem 0;
+      gap: 1.5rem;
+      background: rgba(0,0,0,0.3);
+      border-radius: 50px;
+      padding: 1.8rem;
+    }
+    .stat-circle h3 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: #FFB347;
+    }
+    .stat-circle p {
+      font-size: 0.9rem;
+    }
+
+    /* final CTA banner - FULLY RESPONSIVE */
+    .final-cta {
+      background: radial-gradient(ellipse at 30% 40%, #2a1e3c, #0f0b1f);
+      border-radius: 50px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin: 3rem 0;
+      border: 1px solid rgba(255,195,113,0.5);
+      scroll-margin-top: 80px;
+    }
+    .final-cta h2 {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      margin-bottom: 1rem;
+    }
+    .final-cta .btn-large {
+      background: #FFC371;
+      color: #0a0c1a;
+      font-weight: 800;
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin-top: 1.5rem;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    @media (max-width: 480px) {
+      .final-cta .btn-large {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 2rem;
+      color: #8d99e6;
+      font-size: 0.8rem;
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Enhanced responsive breakpoints - keeping all original design */
+    @media (max-width: 900px) {
+      .container {
+        padding: 1.2rem;
+      }
+      .navbar {
+        flex-direction: column;
+        border-radius: 40px;
+        padding: 1rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+      .hero {
+        gap: 2rem;
+      }
+      .hero-stats {
+        justify-content: space-between;
+      }
+      .stat-label {
+        white-space: normal;
+        font-size: 0.75rem;
+      }
+      .timer {
+        gap: 0.6rem;
+      }
+      .time-box {
+        min-width: 55px;
+        padding: 0.5rem 0.1rem;
+      }
+      .time-number {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-stats {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .stat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255,195,113,0.2);
+        padding-bottom: 0.5rem;
+      }
+      .stat-number {
+        font-size: 1.6rem;
+      }
+      .stat-label {
+        font-size: 0.85rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .plan-card.popular {
+        transform: scale(1);
+      }
+      .pricing-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .plan-card {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-right {
+        padding: 1.5rem;
+      }
+      .countdown-title {
+        font-size: 1rem;
+      }
+      .feature-card {
+        padding: 1.5rem;
+      }
+      .feature-card h3 {
+        font-size: 1.2rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .testimonial {
+        padding: 1.5rem;
+        border-radius: 32px;
+      }
+      .stats-showcase {
+        border-radius: 40px;
+        padding: 1.2rem;
+      }
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #1f2a3ecc;
+      backdrop-filter: blur(12px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      color: #fff;
+      font-weight: 500;
+      z-index: 1000;
+      opacity: 0;
+      transition: 0.2s;
+      pointer-events: none;
+      border-left: 5px solid #FFC371;
+      font-size: 0.9rem;
+      text-align: center;
+      max-width: 90%;
+      width: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-orb"></div>
+<div class="bg-orb2"></div>
+
+<div class="container">
+  <!-- Navigation with functional menu links -->
+  <div class="navbar">
+    <div class="logo" id="logoHome"><span>⚡🚀</span> IGNITE<span style="color:#FFB347;">'26</span></div>
+    <div class="nav-links">
+      <a data-section="hero">🏠 Home</a>
+      <a data-section="features">🔥 Features</a>
+      <a data-section="pricing">📊 Pricing</a>
+      <a data-section="testimonial">⭐ Community</a>
+    </div>
+    <button class="cta-btn" id="navCta">✨ Join Now ✨</button>
+  </div>
+
+  <!-- Hero section (Home) -->
+  <div id="hero" class="hero">
+    <div class="hero-left">
+      <div class="badge">🎯 LIMITED TIME · BIGGEST DROP OF 2026 🎯</div>
+      <h1>Turn Clicks into <span class="highlight">🔥 Explosive Growth</span><br>with IGNITE Campaign</h1>
+      <div class="hero-desc">🚀 10x engagement • 💰 3x ROI guaranteed • ⚡ AI-powered marketing engine. Be part of the movement that redefines digital success.</div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-number">50k+</div><div class="stat-label">✅ Active Brands</div></div>
+        <div class="stat-item"><div class="stat-number">🎯 98%</div><div class="stat-label">Satisfaction Rate</div></div>
+        <div class="stat-item"><div class="stat-number">🌍 120+</div><div class="stat-label">Countries</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="countdown-title">⏳ <strong>FLASH SALE STARTS IN</strong> ⏳</div>
+      <div class="timer" id="timerContainer">
+        <div class="time-box"><div class="time-number" id="days">00</div><div class="time-label">Days</div></div>
+        <div class="time-box"><div class="time-number" id="hours">00</div><div class="time-label">Hrs</div></div>
+        <div class="time-box"><div class="time-number" id="minutes">00</div><div class="time-label">Min</div></div>
+        <div class="time-box"><div class="time-number" id="seconds">00</div><div class="time-label">Sec</div></div>
+      </div>
+      <div class="form-group">
+        <input type="email" class="email-input" id="earlyEmail" placeholder="📧 Your best email address">
+        <button class="submit-btn" id="submitEarly">🚀 Get Early Access + 20% OFF 🚀</button>
+      </div>
+      <p style="font-size:0.75rem; margin-top:1rem;">✨ No spam, only epic marketing tips ✨</p>
+    </div>
+  </div>
+
+  <!-- Core Features (expanded) -->
+  <div id="features" class="features">
+    <div class="section-title">🔥 Complete Marketing Arsenal 🔥</div>
+    <div class="section-sub">Everything you need to dominate campaigns, engage users & scale revenue</div>
+    <div class="grid">
+      <div class="feature-card"><div class="feature-emoji">🤖✨</div><h3>AI Creative Studio</h3><p>Generate viral ad copies, scripts & emails in seconds. 10x faster iteration.</p></div>
+      <div class="feature-card"><div class="feature-emoji">📈🚀</div><h3>Analytics on Steroids</h3><p>Real-time dashboard with predictive insights — know your next move.</p></div>
+      <div class="feature-card"><div class="feature-emoji">💸🎯</div><h3>Hyper Targeting</h3><p>Zero-party data tools to reach exact audience with insane ROAS.</p></div>
+      <div class="feature-card"><div class="feature-emoji">🏆🎁</div><h3>Rewards Engine</h3><p>Gamified loyalty, coupons & surprise drops — boost retention 50%.</p></div>
+      <div class="feature-card"><div class="feature-emoji">📧✉️</div><h3>Omnichannel Automation</h3><p>SMS, Email, Push & WhatsApp — unified journey builder with smart triggers.</p></div>
+      <div class="feature-card"><div class="feature-emoji">🧠📊</div><h3>Predictive LTV Models</h3><p>AI forecasts customer value & churn risk, so you optimize spend smarter.</p></div>
+    </div>
+  </div>
+
+  <!-- Integrations / Ecosystem -->
+  <div class="integrations">
+    <div class="section-title">🔌 Seamless Integrations</div>
+    <div class="section-sub">Connect with your favorite tools in one click</div>
+    <div class="integration-logos">
+      <div class="integration-item"><i class="fab fa-salesforce"></i> Salesforce</div>
+      <div class="integration-item"><i class="fab fa-hubspot"></i> HubSpot</div>
+      <div class="integration-item"><i class="fab fa-slack"></i> Slack</div>
+      <div class="integration-item"><i class="fab fa-shopify"></i> Shopify</div>
+      <div class="integration-item"><i class="fab fa-google"></i> Google Ads</div>
+      <div class="integration-item"><i class="fab fa-meta"></i> Meta</div>
+    </div>
+  </div>
+
+  <!-- Pricing Plans (typical marketing website feature) -->
+  <div id="pricing" class="pricing">
+    <div class="section-title">💎 Choose Your Growth Plan</div>
+    <div class="section-sub">Flexible pricing for startups to enterprises</div>
+    <div class="pricing-grid">
+      <div class="plan-card"><div class="plan-name">Starter</div><div class="plan-price">$49<span style="font-size:1rem;">/mo</span></div><ul class="plan-feature"><li>✅ AI Creative Studio</li><li>✅ Basic Analytics</li><li>✅ Email Support</li></ul><button class="submit-btn plan-cta" style="margin-top:1rem;">Get Started</button></div>
+      <div class="plan-card popular"><div class="plan-name">Pro 🔥</div><div class="plan-price">$99<span style="font-size:1rem;">/mo</span></div><ul class="plan-feature"><li>✅ Everything in Starter</li><li>✅ Omnichannel Automation</li><li>✅ Predictive LTV</li><li>✅ Priority Support</li></ul><button class="submit-btn plan-cta" style="background:#FFB347;">Start 14-day Trial</button></div>
+      <div class="plan-card"><div class="plan-name">Enterprise</div><div class="plan-price">Custom</div><ul class="plan-feature"><li>✅ Unlimited everything</li><li>✅ Dedicated CSM</li><li>✅ SLA & Onboarding</li></ul><button class="submit-btn plan-cta">Contact Sales</button></div>
+    </div>
+  </div>
+
+  <!-- Stats showcase (dynamic marketing stats) -->
+  <div class="stats-showcase">
+    <div class="stat-circle"><h3 id="statLeads">2.4M+</h3><p>Leads Generated</p></div>
+    <div class="stat-circle"><h3 id="statROI">412%</h3><p>Avg. ROI Increase</p></div>
+    <div class="stat-circle"><h3 id="statSpeed">3.2x</h3><p>Faster Campaign Launch</p></div>
+  </div>
+
+  <!-- testimonial / community -->
+  <div id="testimonial" class="testimonial">
+    <div class="feature-emoji" style="font-size:2.2rem;">⭐️⭐️⭐️⭐️⭐️</div>
+    <div class="quote">“IGNITE campaign helped us achieve <strong>340% more leads</strong> in just 2 weeks! The creative suite is pure magic. 🪄🔥”</div>
+    <div class="author">— Samantha Lee, CMO @ VORTEX 🧠</div>
+  </div>
+
+  <!-- final CTA -->
+  <div class="final-cta">
+    <h2>🌟 Don't Miss The Marketing Revolution 🌟</h2>
+    <p style="font-size:1.1rem;">Limited slots for early birds → Get VIP pass + exclusive strategy blueprint 📘✨</p>
+    <button class="btn-large" id="finalCtaBtn">🎉 Claim My Spot 🎉</button>
+    <div style="margin-top:1rem;">🔥 <span id="clickCounter">0</span> marketers already jumped in today 🔥</div>
+  </div>
+
+  <footer><p>© 2026 IGNITE Campaign — All Rights Reserved 🚀 Made with ⚡ for modern marketers</p></footer>
+</div>
+<div id="toastMsg" class="toast-msg">✨ Success! Welcome to the IGNITE family ✨</div>
+
+<script>
+  // ========== SMOOTH SCROLL FOR MENU ==========
+  function scrollToSection(sectionId) {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
+    }
+  }
+
+  // Attach click handlers to all nav links
+  const navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const section = link.getAttribute('data-section');
+      if (section === 'hero') scrollToSection('hero');
+      else if (section === 'features') scrollToSection('features');
+      else if (section === 'pricing') scrollToSection('pricing');
+      else if (section === 'testimonial') scrollToSection('testimonial');
+    });
+  });
+
+  // Logo click scrolls to top (hero)
+  const logo = document.getElementById('logoHome');
+  if (logo) {
+    logo.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Countdown Timer
+  function getNextFridayMidnight() {
+    let target = new Date();
+    target.setDate(target.getDate() + 7);
+    target.setHours(23, 59, 59, 999);
+    return target;
+  }
+  let countdownDate = getNextFridayMidnight();
+  function updateTimer() {
+    const now = new Date().getTime();
+    const distance = countdownDate - now;
+    if (distance < 0) { 
+      document.getElementById('days').innerHTML = '00'; 
+      document.getElementById('hours').innerHTML = '00'; 
+      document.getElementById('minutes').innerHTML = '00'; 
+      document.getElementById('seconds').innerHTML = '00'; 
+      return; 
+    }
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (86400000)) / (3600000));
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+    document.getElementById('days').innerHTML = days < 10 ? '0' + days : days;
+    document.getElementById('hours').innerHTML = hours < 10 ? '0' + hours : hours;
+    document.getElementById('minutes').innerHTML = minutes < 10 ? '0' + minutes : minutes;
+    document.getElementById('seconds').innerHTML = seconds < 10 ? '0' + seconds : seconds;
+  }
+  setInterval(updateTimer, 1000); 
+  updateTimer();
+
+  function showToast(message) {
+    const toast = document.getElementById('toastMsg');
+    toast.style.opacity = '1'; 
+    toast.style.transform = 'translateX(-50%) scale(1)';
+    toast.innerText = message || '✨ Success! Welcome to the IGNITE family ✨';
+    setTimeout(() => { 
+      toast.style.opacity = '0'; 
+      toast.style.transform = 'translateX(-50%) scale(0.9)'; 
+    }, 2800);
+  }
+
+  let clickCount = 0;
+  const counterSpan = document.getElementById('clickCounter');
+  function incrementCounter() { 
+    clickCount++; 
+    counterSpan.innerText = clickCount; 
+    localStorage.setItem('igniteClickCount', clickCount); 
+  }
+  const savedCount = localStorage.getItem('igniteClickCount');
+  if (savedCount !== null) { 
+    clickCount = parseInt(savedCount, 10); 
+    counterSpan.innerText = clickCount; 
+  }
+
+  function isValidEmail(email) { 
+    return /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/.test(email); 
+  }
+
+  const submitEarlyBtn = document.getElementById('submitEarly');
+  const earlyEmailInput = document.getElementById('earlyEmail');
+  function handleEarlySubmit() {
+    const email = earlyEmailInput.value.trim();
+    if (!email) { showToast('📧 Please enter your email address!'); return; }
+    if (!isValidEmail(email)) { showToast('⚠️ Oops! That email looks unusual — try again ✨'); return; }
+    showToast(`🎉 Awesome ${email.split('@')[0]}! 🎉 Check your inbox for 20% OFF code.`);
+    earlyEmailInput.value = '';
+    incrementCounter();
+  }
+  submitEarlyBtn.addEventListener('click', handleEarlySubmit);
+  earlyEmailInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleEarlySubmit(); });
+
+  const finalBtn = document.getElementById('finalCtaBtn');
+  const navCtaBtn = document.getElementById('navCta');
+  function handleMainCTA() { 
+    incrementCounter(); 
+    showToast('🚀 VIP access granted! Check your dashboard soon. You’re IN! 🎟️'); 
+    finalBtn.style.transform = 'scale(0.98)'; 
+    setTimeout(() => { finalBtn.style.transform = ''; }, 150); 
+  }
+  finalBtn.addEventListener('click', handleMainCTA);
+  navCtaBtn.addEventListener('click', () => { 
+    scrollToSection('hero');
+    showToast('⚡ Scroll to claim your early bird offer! 🎁'); 
+    incrementCounter(); 
+  });
+
+  // Plan CTA buttons also give toast feedback
+  const planCtas = document.querySelectorAll('.plan-cta');
+  planCtas.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showToast('✨ Plan selected! Our team will reach out soon ✨');
+      incrementCounter();
+    });
+  });
+
+  const cards = document.querySelectorAll('.feature-card, .plan-card');
+  cards.forEach(card => { 
+    card.addEventListener('mouseenter', () => { 
+      const emojiSpan = card.querySelector('.feature-emoji'); 
+      if (emojiSpan) { 
+        emojiSpan.style.transform = 'scale(1.1)'; 
+        setTimeout(() => { if(emojiSpan) emojiSpan.style.transform = ''; }, 200); 
+      } 
+    }); 
+  });
+
+  // Dynamic stats updater (just for effect)
+  setInterval(() => { 
+    const leadsSpan = document.getElementById('statLeads'); 
+    if(leadsSpan) leadsSpan.style.opacity = '0.7'; 
+    setTimeout(() => { if(leadsSpan) leadsSpan.style.opacity = '1'; }, 200); 
+  }, 4000);
+</script>
+</body>
+</html>
